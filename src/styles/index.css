@@ -1,0 +1,323 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==================== BASE STYLES ==================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background-color: oklch(var(--b1));
+    color: #000000;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: #000000;
+  }
+
+  p {
+    color: #000000;
+  }
+
+  span {
+    color: #000000;
+  }
+
+  div {
+    color: inherit;
+  }
+
+  a {
+    color: #2563eb;
+  }
+
+  a:hover {
+    color: #1d4ed8;
+  }
+
+  strong, b {
+    font-weight: 600;
+    color: #000000;
+  }
+
+  small {
+    color: #333333;
+  }
+
+  li {
+    color: #000000;
+  }
+
+  /* Dark mode overrides */
+  [data-theme="dark"] body,
+  [data-theme="dark"] h1,
+  [data-theme="dark"] h2,
+  [data-theme="dark"] h3,
+  [data-theme="dark"] h4,
+  [data-theme="dark"] h5,
+  [data-theme="dark"] h6,
+  [data-theme="dark"] p,
+  [data-theme="dark"] span,
+  [data-theme="dark"] strong,
+  [data-theme="dark"] b,
+  [data-theme="dark"] li {
+    color: oklch(var(--bc));
+  }
+
+  [data-theme="dark"] small {
+    color: oklch(var(--bc) / 0.7);
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: var(--fallback-b2, #f9fafb);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(37, 99, 235, 0.3);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(37, 99, 235, 0.5);
+  }
+
+  /* Focus styles */
+  *:focus {
+    outline: none;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+  }
+}
+
+/* ==================== COMPONENT STYLES ==================== */
+@layer components {
+  /* Container */
+  .container-custom {
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Section */
+  .section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  /* Card */
+  .card-custom {
+    background-color: var(--fallback-b1, #ffffff);
+    border-radius: 0.75rem;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s;
+  }
+
+  .card-custom:hover {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Input */
+  .input-custom {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--fallback-b3, #f3f4f6);
+    background-color: var(--fallback-b1, #ffffff);
+    color: var(--fallback-bc, #1f2937);
+    transition: all 0.2s;
+  }
+
+  .input-custom:focus {
+    border-color: #2563eb;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  }
+
+  /* Table */
+  .table-custom {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .table-custom th {
+    background-color: var(--fallback-b2, #f9fafb);
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .table-custom td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--fallback-b2, #f9fafb);
+  }
+
+  .table-custom tr:hover td {
+    background-color: rgba(249, 250, 251, 0.5);
+  }
+
+  /* Sidebar Link */
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    color: rgba(31, 41, 55, 0.7);
+    transition: all 0.2s;
+  }
+
+  .sidebar-link:hover {
+    color: var(--fallback-bc, #1f2937);
+    background-color: var(--fallback-b2, #f9fafb);
+  }
+
+  .sidebar-link.active {
+    background-color: #2563eb;
+    color: #ffffff;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(to right, #2563eb, #22c55e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glass effect */
+  .glass {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* ==================== UTILITY STYLES ==================== */
+@layer utilities {
+  /* Hide scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Text balance */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Aspect ratios */
+  .aspect-ticket {
+    aspect-ratio: 16/9;
+  }
+
+  /* Animation delays */
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+}
+
+/* ==================== CUSTOM ANIMATIONS ==================== */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ==================== SWIPER CUSTOMIZATION ==================== */
+.swiper-button-next,
+.swiper-button-prev {
+  color: #2563eb !important;
+}
+
+.swiper-pagination-bullet {
+  background-color: rgba(37, 99, 235, 0.3) !important;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: #2563eb !important;
+}
+
+/* ==================== REACT HOT TOAST CUSTOMIZATION ==================== */
+.toast-custom {
+  background-color: var(--fallback-b1, #ffffff);
+  color: var(--fallback-bc, #1f2937);
+  border: 1px solid var(--fallback-b3, #f3f4f6);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* ==================== LOADING SKELETON ==================== */
+.skeleton-custom {
+  background-color: var(--fallback-b3, #f3f4f6);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  border-radius: 0.375rem;
+}

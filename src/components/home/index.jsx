@@ -1,0 +1,12 @@
+export { default as HeroSection } from './HeroSection';
+export { default as HeroSlider } from './HeroSlider';
+export { default as SearchBox } from './SearchBox';
+export { default as AdvertisedTickets } from './AdvertisedTickets';
+export { default as LatestTickets } from './LatestTickets';
+export { default as PopularRoutes } from './PopularRoutes';
+export { default as WhyChooseUs } from './WhyChooseUs';
+export { default as Testimonials } from './Testimonials';
+export { default as Stats } from './Stats';
+export { default as Newsletter } from './Newsletter';
+export { default as TransportTypeCard } from './TransportTypeCard';
+export { default as Partners } from './Partners';
